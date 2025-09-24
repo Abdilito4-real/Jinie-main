@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jinie Schools — Admin Dashboard</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Jinie Schools</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="academics.html">Academics</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" tabindex="0">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <button class="nav-close" id="nav-close" aria-label="Close menu" style="display:none;">&#10005;</button>
+</nav>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<div class="admin-dashboard">
+  <aside class="admin-nav">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><button onclick="showSection('add-news')">Add News</button></li>
+      <li><button onclick="showSection('add-gallery')">Add Gallery</button></li>
+      <li><button onclick="showSection('add-event')">Add Event</button></li>
+      <hr>
+      <li><button onclick="showSection('manage-news')">Manage News</button></li>
+      <li><button onclick="showSection('manage-gallery')">Manage Gallery</button></li>
+      <li><button onclick="showSection('manage-event')">Manage Events</button></li>
+    </ul>
+  </aside>
+  <main class="admin-main">
+    <!-- Add News Form -->
+    <section id="add-news-section" class="admin-section" style="display:none;">
+      <div class="form-container animated-fade-in">
+        <div class="form-header"><h3 style="color: white;">Add News</h3></div>
+        <div class="form-body">
+          <form id="newsForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newsTitle">Title</label>
+                <input type="text" id="newsTitle" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="newsImage">Image</label>
+                <div class="upload-area" id="newsImageUpload">
+                  <span>Click or drag & drop to upload</span>
+                  <input type="file" id="newsImage" accept="image/*" style="display:none;">
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="newsContent">Content</label>
+              <textarea id="newsContent" class="form-control" rows="3" placeholder="Enter news content..." required></textarea>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Add News</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Add Gallery Form -->
+    <section id="add-gallery-section" class="admin-section" style="display:none;">
+      <div class="form-container animated-fade-in">
+        <div class="form-header"><h3 style="color: white;">Upload Gallery</h3></div>
+        <div class="form-body">
+          <form id="galleryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="galleryImage">Image</label>
+                <div class="upload-area" id="galleryImageUpload">
+                  <span>Click or drag & drop to upload</span>
+                  <input type="file" id="galleryImage" accept="image/*" style="display:none;">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="galleryCaption">Description</label>
+                <textarea id="galleryCaption" class="form-control" rows="3" placeholder="Enter image description..."></textarea>
+              </div>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Upload Image</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Add Event Form -->
+    <section id="add-event-section" class="admin-section" style="display:none;">
+      <div class="form-container animated-fade-in">
+        <div class="form-header"><h3 style="color: white;">Upload Event</h3></div>
+        <div class="form-body">
+          <form id="eventForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="eventTitle">Title</label>
+                <input type="text" id="eventTitle" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Date</label>
+                <input type="date" id="eventDate" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="eventTime">Time</label>
+                <input type="text" id="eventTime" class="form-control" placeholder="e.g. 10:00 AM">
+              </div>
+              <div class="form-group">
+                <label for="eventLocation">Location</label>
+                <input type="text" id="eventLocation" class="form-control" placeholder="Event location">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="eventImage">Image</label>
+              <div class="upload-area" id="eventImageUpload">
+                <span>Click or drag & drop to upload</span>
+                <input type="file" id="eventImage" accept="image/*" style="display:none;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="eventDescription">Description</label>
+              <textarea id="eventDescription" class="form-control" rows="3" placeholder="Enter event description..."></textarea>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Upload Event</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <!-- Manage News -->
+    <section id="manage-news-section" class="admin-section" style="display:none;">
+      <h3>Manage News</h3>
+      <div class="manage-list" id="manage-news-list"></div>
+    </section>
+    <!-- Manage Gallery -->
+    <section id="manage-gallery-section" class="admin-section" style="display:none;">
+      <h3>Manage Gallery</h3>
+      <div class="manage-list" id="manage-gallery-list"></div>
+    </section>
+    <!-- Manage Events -->
+    <section id="manage-event-section" class="admin-section" style="display:none;">
+      <h3>Manage Events</h3>
+      <div class="manage-list" id="manage-event-list"></div>
+    </section>
+  </main>
+</div>
+<script>
+// Show/hide sections
+function showSection(sectionId) {
+  document.querySelectorAll('.admin-section').forEach(sec => sec.style.display = 'none');
+  document.getElementById(sectionId + '-section').style.display = 'block';
+  // Load manage panels when shown
+  if (sectionId === "manage-news" && window.loadManageNews) loadManageNews();
+  if (sectionId === "manage-gallery" && window.loadManageGallery) loadManageGallery();
+  if (sectionId === "manage-event" && window.loadManageEvents) loadManageEvents();
+}
+
+// Show Add News by default
+window.addEventListener("DOMContentLoaded", () => {
+  showSection('add-news');
+});
+
+// Drag & drop logic for upload areas
+function setupUploadArea(areaId, inputId) {
+  const uploadArea = document.getElementById(areaId);
+  const input = document.getElementById(inputId);
+  uploadArea.addEventListener('click', () => input.click());
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+  });
+  uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+  });
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    input.files = e.dataTransfer.files;
+    uploadArea.querySelector('span').textContent = input.files[0].name;
+  });
+  input.addEventListener('change', () => {
+    if (input.files.length > 0) {
+      uploadArea.querySelector('span').textContent = input.files[0].name;
+    }
+  });
+}
+setupUploadArea('newsImageUpload', 'newsImage');
+setupUploadArea('galleryImageUpload', 'galleryImage');
+setupUploadArea('eventImageUpload', 'eventImage');
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jinie Schools — Inspiring Excellence</title>
+  <link href="style.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="supabase.js"></script>
+  <script src="news.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="events.js" defer></script>
+  <script src="script.js"></script>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Jinie Schools</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="academics.html">Academics</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+<div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" tabindex="0">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <button class="nav-close" id="nav-close" aria-label="Close menu" style="display:none;">&#10005;</button>
+</nav>
+<div class="nav-overlay" id="nav-overlay"></div>
+<!-- ...existing code... -->
+
+
+<section class="hero" style="position:relative; background: url('https://trins.org/wp-content/uploads/2022/12/stack-books-with-pencil-holder-glasses-against-chalkboard-1-scaled-1.jpg') center center/cover no-repeat;">
+  <div style="position:absolute; inset:0; background:rgba(11,99,184,0.30); z-index:1;"></div>
+  <div class="container" style="position:relative; z-index:2;" >
+    <h1 style=" color: white;">Inspiring Excellence, Building Character</h1>
+    <p style="color: white;">Jinie Schools blends strong academics with character development to prepare students for a bright future.</p>
+    <!-- ...hero buttons... -->
+     <div class="hero-btns">
+          <a href="about.html" class="btn btn-primary" style="text-decoration: none;">Learn More</a>
+          <a href="gallery.html" class="btn btn-outline" style="text-decoration: none;color: white;">Explore Gallery</a>
+        </div>
+  </div>
+</section>
+    
+  <!-- Features -->
+  <section class="section features visible">
+    <div class="container">
+      <h2 class="section-title">Why Choose Jinie</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Strong Academics</h3>
+          <p>Rigorous curriculum and experienced faculty ensure students are ready for tertiary education.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Values & Character</h3>
+          <p>We emphasize leadership, empathy, and integrity as part of holistic development.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+          <h3>Modern Learning</h3>
+          <p>State-of-the-art STEM labs, digital classrooms, and creative arts programs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Announcements (News preview) -->
+  <section class="section visible">
+    <div class="container">
+      <h2 class="section-title">Latest Announcements</h2>
+      <div id="news-preview" class="announcements-container"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section stats visible">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>97%</h3>
+          <p>Graduation Rate</p>
+        </div>
+        <div class="stat-item">
+          <h3>90%</h3>
+          <p>University Placement</p>
+        </div>
+        <div class="stat-item">
+          <h3>40+</h3>
+          <p>Clubs & Societies</p>
+        </div>
+        <div class="stat-item">
+          <h3>1:15</h3>
+          <p>Teacher-Student Ratio</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section visible">
+    <div class="container">
+      <h2 class="section-title">Upcoming Events</h2>
+      <div id="events-preview" class="events-container"></div>
+    </div>
+  </section>
+
+  <!-- Gallery preview -->
+  <section class="section visible">
+    <div class="container">
+      <h2 class="section-title">Gallery Highlights</h2>
+      <div id="gallery-preview" class="events-container"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials visible">
+    <div class="container">
+      <h2 class="section-title">What Our Community Says</h2>
+      <div class="testimonials-container">
+        <div class="testimonial-card">
+          <div class="testimonial-content"><p>Jinie Schools gave my daughter the confidence and foundation she needed — the teachers truly care.</p></div>
+          <div class="testimonial-author">
+            <div class="author-img"><img src="https://randomuser.me/api/portraits/women/52.jpg" alt=""></div>
+            <div class="author-info"><h4>Grace Williams</h4><p>Parent</p></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-content"><p>The STEM program inspired me to pursue engineering — I’m now in uni and grateful for Jinie.</p></div>
+          <div class="testimonial-author">
+            <div class="author-img"><img src="https://randomuser.me/api/portraits/men/21.jpg" alt=""></div>
+            <div class="author-info"><h4>David Musa</h4><p>Alumni</p></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-content"><p>Teaching here is very rewarding. Students are engaged and curious.</p></div>
+          <div class="testimonial-author">
+            <div class="author-img"><img src="https://randomuser.me/api/portraits/women/42.jpg" alt=""></div>
+            <div class="author-info"><h4>Mrs. Naomi Okafor</h4><p>Teacher</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>About Jinie</h3>
+        <p>Since 1990, Jinie Schools provides holistic education combining academic rigor with character development.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#">Academic Calendar</a></li>
+          <li><a href="#">Policies</a></li>
+          <li><a href="#">Staff Directory</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> No CC8 Kwasau Street Barnawa, Kaduna</p>
+          <p><i class="fas fa-phone-alt"></i> (555) 987-6543</p>
+          <p><i class="fas fa-envelope"></i> info@jinieschools.edu</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Jinie Schools · All Rights Reserved</p></div>
+  </footer>
+
+  <script>
+    // mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', ()=> {
+      document.getElementById('nav-links').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
